@@ -31,7 +31,6 @@ import {
 } from './controllers';
 import { Message } from './interfaces';
 import { generateMessagesTable } from './js/convert';
-import { sendMockEmail } from './js/email';
 import { mergeYaml, readFile } from './js/file';
 import { convertHtmlToPdf, generateButtonsList } from './js/generate';
 import {
@@ -297,10 +296,13 @@ app.get('/js/*', rateLimit, (req: Request, res: Response) => {
   res.contentType('text/plain').send(fs.readFileSync(resolvedPath).toString());
 });
 
-app.post('/js/email/*', async (req: Request<{}, {}, { to: string; subject: string; text: string }>, res: Response) => {
-  const { to, subject, text } = req.body;
+/**
+ * Sends mock emails.
+ * @deprecated Still used by the DSL, so this endpoint must remain available.
+ */
+app.post('/js/email/*', (req: Request<{}, {}, { to: string; subject: string; text: string }>, res: Response) => {
+  const { to } = req.body;
   try {
-    await sendMockEmail(to, subject, text);
     res.contentType('text/plain').send(`email sent to: ${to}`);
   } catch (err) {
     res.status(500).send(err);

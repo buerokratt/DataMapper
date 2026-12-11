@@ -85,6 +85,10 @@ export default [
         },
       ],
       ...sonarjs.configs.recommended.rules,
+      // Temporarily preserve the pre-SonarJS 4 lint baseline while we assess the new test rules.
+      'sonarjs/parameterized-tests': 'off',
+      'sonarjs/prefer-specific-assertions': 'off',
+      'sonarjs/hooks-before-test-cases': 'off',
     },
   },
 
