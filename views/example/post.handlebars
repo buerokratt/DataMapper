@@ -6,6 +6,11 @@
 </form>
 <p id='result'></p>
 <script>
-  var form = document.getElementById("form"); var result = document.getElementById("result"); function submitForm(event)
-  { event.preventDefault(); postExample(form.name.value); result.innerHTML = "<b>Submitted</b>"; };
+  var form = document.getElementById('form');
+  var result = document.getElementById('result');
+  function submitForm(event) {
+    event.preventDefault();
+    postExample(form.name.value);
+    result.innerHTML = '<b>Submitted</b>';
+  }
 </script>

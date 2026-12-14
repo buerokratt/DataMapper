@@ -358,7 +358,6 @@ router.post(
     const worksheet = workbook.addWorksheet('Sheet1');
 
     req.body.data.forEach((row) => {
-      // eslint-disable-next-line sonarjs/function-return-type
       const processedRow = row.map<string | number>((cell) => {
         const numeric = Number(cell);
         return cell !== '' && !Number.isNaN(numeric) ? numeric : cell;
